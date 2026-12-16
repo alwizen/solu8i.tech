@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>solu8i.tech — alwizen | Full-Stack &amp; Mobile Developer</title>
+  <meta name="description" content="solu8i.tech oleh alwizen. Membangun aplikasi web, aplikasi mobile Android, dan sistem operasional berbasis Laravel, Kotlin, React, dan Next.js." />
+  <link rel="canonical" href="https://solu8i.tech/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dekko&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F5EFE6;
+      --sheet: #FCF9F4;
+      --well: #EFE7DB;
+      --well-hover: #E9DEC9;
+      --rule: #DDD2C3;
+      --rule-strong: #C6B7A4;
+
+      --ink: #251E1A;
+      --ink-soft: #594C45;
+      --ink-muted: #74645B;
+
+      --accent: #B34836;
+      --accent-hover: #963929;
+      --accent-soft: #F5E1DA;
+      --pine: #2D685A;
+      --pine-soft: #DCEBE6;
+      --marker: #F3DFBD;
+
+      --radius-frame: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+
+      --space-frame: clamp(12px, 1.8vw, 24px);
+      --pad-x: clamp(18px, 2.4vw, 34px);
+      --pad-y: clamp(14px, 1.8vh, 24px);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+      background-color: var(--paper);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Dekko', cursive;
+      font-size: 18px;
+      line-height: 1.42;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 520px at 100% 0%, rgba(243, 223, 189, 0.48), transparent 60%),
+        radial-gradient(760px 480px at 0% 100%, rgba(245, 225, 218, 0.55), transparent 60%),
+        var(--paper);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: var(--space-frame);
+    }
+
+    /* Subtle archival paper texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a, button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ---------- STUDIO SHEET FRAME ---------- */
+    .sheet {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1360px;
+      height: 100%;
+      min-height: 0;
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-frame);
+      box-shadow: 0 18px 42px -28px rgba(37, 30, 26, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ---------- MASTHEAD / HEADER ---------- */
+    .masthead {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px var(--pad-x);
+      border-bottom: 1px solid var(--rule);
+      background: rgba(252, 249, 244, 0.9);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: var(--sheet);
+      display: inline-grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .brand:hover .brand-mark {
+      background: var(--accent);
+      transform: rotate(-4deg);
+    }
+
+    .brand-tld {
+      color: var(--accent);
+    }
+
+    .masthead-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--pine);
+      background: var(--pine-soft);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .availability-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pine);
+      box-shadow: 0 0 0 3px rgba(45, 104, 90, 0.22);
+      animation: breathe 2.8s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(45, 104, 90, 0.22); }
+      50% { box-shadow: 0 0 0 6px rgba(45, 104, 90, 0.08); }
+    }
+
+    /* ---------- MAIN SPLIT CANVAS ---------- */
+    .canvas {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    }
+
+    .pane {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pane-left {
+      border-right: 1px solid var(--rule);
+      justify-content: space-between;
+    }
+
+    /* ---------- HERO BLOCK ---------- */
+    .hero {
+      flex: 1;
+      min-height: 0;
+      padding: clamp(18px, 2.8vh, 36px) var(--pad-x) clamp(14px, 2vh, 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(10px, 1.5vh, 18px);
+    }
+
+    .role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+    }
+
+    .role-tag::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3.85vw, 3.65rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: 0.2px;
+      color: var(--ink);
+      max-width: 16ch;
+    }
+
+    .hl-mark {
+      position: relative;
+      display: inline-block;
+      color: var(--accent);
+      z-index: 1;
+    }
+
+    .hl-mark svg {
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      bottom: -5px;
+      width: calc(100% + 6px);
+      height: 12px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hl-pine {
+      color: var(--pine);
+    }
+
+    .hero-copy {
+      font-size: clamp(1rem, 1.25vw, 1.16rem);
+      color: var(--ink-soft);
+      max-width: 48ch;
+      line-height: 1.48;
+    }
+
+    .hero-copy strong {
+      font-weight: 400;
+      color: var(--ink);
+      background: linear-gradient(180deg, transparent 58%, var(--marker) 58%);
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      font-size: 1.04rem;
+      line-height: 1.1;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFDF9;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--sheet);
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--well);
+      border-color: var(--ink);
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ---------- SERVICES & STACK STRIP ---------- */
+    .capabilities {
+      flex-shrink: 0;
+      border-top: 1px solid var(--rule);
+      padding: clamp(12px, 1.7vh, 20px) var(--pad-x);
+      background: rgba(239, 231, 219, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.3vh, 14px);
+    }
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .section-kicker strong {
+      font-weight: 400;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .service-item {
+      padding-left: 11px;
+      border-left: 2px solid var(--rule-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.2s ease;
+    }
+
+    .service-item:nth-child(1) { border-left-color: var(--accent); }
+    .service-item:nth-child(2) { border-left-color: var(--pine); }
+    .service-item:nth-child(3) { border-left-color: var(--ink-soft); }
+
+    .service-item h2 {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .service-item p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.28;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stack-label {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .stack-chip {
+      font-size: 0.85rem;
+      line-height: 1.2;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      color: var(--ink-soft);
+    }
+
+    /* ---------- RIGHT PANE: PORTFOLIO & CONTACT ---------- */
+    .pane-right {
+      justify-content: space-between;
+    }
+
+    .portfolio {
+      flex: 1;
+      min-height: 0;
+      padding: clamp(14px, 1.8vh, 22px) var(--pad-x) clamp(10px, 1.2vh, 14px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1vh, 12px);
+    }
+
+    .work-list {
+      flex: 1;
+      min-height: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rule-strong) transparent;
+    }
+
+    .work-entry {
+      min-height: 0;
+    }
+
+    .work-row {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: clamp(5px, 0.72vh, 9px) 10px;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 8px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .work-row:hover {
+      background: var(--well);
+    }
+
+    .work-row[aria-pressed="true"] {
+      background: var(--well);
+      border-color: var(--rule-strong);
+    }
+
+    .work-num {
+      font-size: 0.86rem;
+      color: var(--accent);
+      padding-top: 2px;
+      line-height: 1.2;
+    }
+
+    .work-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .work-title-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .work-name {
+      font-size: 1.04rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .work-cat {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      background: rgba(252, 249, 244, 0.9);
+      border: 1px solid var(--rule);
+      padding: 0 7px;
+      border-radius: var(--radius-pill);
+      line-height: 1.35;
+    }
+
+    .work-desc {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.26;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .work-row[aria-pressed="true"] .work-desc {
+      white-space: normal;
+    }
+
+    .work-arrow {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      padding-top: 2px;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .work-row:hover .work-arrow,
+    .work-row[aria-pressed="true"] .work-arrow {
+      color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    .work-more {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      padding: 3px 10px 0;
+      font-style: italic;
+    }
+
+    .work-spotlight {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: var(--well);
+      border: 1px solid var(--rule);
+      font-size: 0.9rem;
+    }
+
+    .spotlight-text {
+      min-width: 0;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spotlight-text strong {
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .spotlight-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .spotlight-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.88rem;
+      border: 1px solid var(--rule-strong);
+      background: var(--sheet);
+      color: var(--ink);
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .spotlight-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .spotlight-link.primary {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFDF9;
+    }
+
+    .spotlight-link.primary:hover {
+      background: #235448;
+      border-color: #235448;
+      color: #FFFDF9;
+    }
+
+    /* ---------- DIRECT CONTACT PANEL ---------- */
+    .contact-bar {
+      flex-shrink: 0;
+      border-top: 1px solid var(--rule);
+      padding: clamp(12px, 1.5vh, 18px) var(--pad-x);
+      background: #F3EAE0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .contact-top h2 {
+      font-size: 1.08rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .contact-top span {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .contact-channels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .channel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: var(--radius-md);
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      text-decoration: none;
+      min-height: 46px;
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+
+    .channel:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .channel-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .channel-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .channel-value {
+      font-size: 0.96rem;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .channel-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .channel-wa .channel-ico {
+      background: var(--pine-soft);
+      color: var(--pine);
+    }
+
+    .channel-mail .channel-ico {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* ---------- FOOTER ---------- */
+    .foot {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px var(--pad-x);
+      border-top: 1px solid var(--rule);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      background: var(--sheet);
+    }
+
+    .foot a {
+      text-decoration: none;
+      color: var(--ink-soft);
+    }
+
+    .foot a:hover {
+      color: var(--accent);
+    }
+
+    /* ---------- COMPACT LAPTOP HEIGHTS (e.g. 1280x720 / 1366x768) ---------- */
+    @media (max-height: 790px) and (min-width: 961px) {
+      :root {
+        --space-frame: 10px;
+      }
+
+      body { font-size: 16.5px; }
+      .masthead { padding: 9px var(--pad-x); }
+      .hero { padding: 14px var(--pad-x) 12px; gap: 8px; }
+      .hero h1 { font-size: clamp(1.95rem, 3.3vw, 2.95rem); }
+      .hero-copy { font-size: 0.98rem; line-height: 1.38; }
+      .btn { min-height: 40px; padding: 6px 15px; font-size: 0.96rem; }
+      .capabilities { padding: 10px var(--pad-x); gap: 8px; }
+      .service-item h2 { font-size: 0.96rem; }
+      .service-item p { font-size: 0.82rem; }
+      .portfolio { padding: 10px var(--pad-x) 8px; gap: 6px; }
+      .work-row { padding: 3px 8px; }
+      .work-name { font-size: 0.94rem; }
+      .work-desc { font-size: 0.8rem; }
+      .work-more { font-size: 0.8rem; padding: 2px 10px 0; }
+      .work-spotlight { padding: 6px 10px; font-size: 0.84rem; }
+      .contact-bar { padding: 10px var(--pad-x); gap: 6px; }
+      .channel { padding: 6px 10px; min-height: 42px; }
+      .foot { padding: 6px var(--pad-x); font-size: 0.82rem; }
+    }
+
+    /* ---------- TABLET & MOBILE RESPONSIVE (SCROLLABLE, ZERO CLIPPING) ---------- */
+    @media (max-width: 960px), (max-height: 610px) {
+      html {
+        height: auto;
+      }
+
+      body {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 12px;
+        display: block;
+      }
+
+      .sheet {
+        height: auto;
+        overflow: visible;
+        border-radius: 16px;
+      }
+
+      .canvas {
+        grid-template-columns: 1fr;
+      }
+
+      .pane-left {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .hero {
+        padding: 24px 20px 20px;
+        gap: 14px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 7.6vw, 3rem);
+        max-width: none;
+      }
+
+      .hero-copy {
+        font-size: 1.05rem;
+      }
+
+      .capabilities {
+        padding: 18px 20px;
+      }
+
+      .portfolio {
+        padding: 20px 20px 16px;
+        gap: 12px;
+      }
+
+      .work-list {
+        gap: 6px;
+        overflow-y: visible;
+      }
+
+      .work-row {
+        padding: 10px 10px;
+      }
+
+      .work-desc {
+        white-space: normal;
+      }
+
+      .contact-bar {
+        padding: 18px 20px;
+      }
+
+      .foot {
+        padding: 12px 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 8px;
+        font-size: 17px;
+      }
+
+      .masthead {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .brand {
+        font-size: 1.38rem;
+      }
+
+      .availability {
+        font-size: 0.86rem;
+        padding: 4px 10px;
+      }
+
+      .hero {
+        padding: 20px 16px 18px;
+      }
+
+      .cta-group {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+
+      .cta-group .btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .capabilities {
+        padding: 16px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .portfolio {
+        padding: 18px 16px 14px;
+      }
+
+      .work-spotlight {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .spotlight-text {
+        white-space: normal;
+      }
+
+      .spotlight-actions {
+        width: 100%;
+      }
+
+      .spotlight-link {
+        flex: 1;
+        justify-content: center;
+        min-height: 40px;
+      }
+
+      .contact-bar {
+        padding: 16px;
+      }
+
+      .contact-channels {
+        grid-template-columns: 1fr;
+      }
+
+      .channel {
+        min-height: 52px;
+        padding: 10px 12px;
+      }
+
+      .foot {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .availability-dot { animation: none; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sheet">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <a href="https://solu8i.tech" class="brand" aria-label="solu8i.tech beranda">
+        <span class="brand-mark" aria-hidden="true">s8</span>
+        <span>solu8i<span class="brand-tld">.tech</span></span>
+      </a>
+
+      <div class="masthead-meta">
+        <span class="availability">
+          <span class="availability-dot" aria-hidden="true"></span>
+          Tersedia untuk proyek baru
+        </span>
+      </div>
+    </header>
+
+    <!-- MAIN 2-COLUMN WORKSPACE -->
+    <main class="canvas">
+
+      <!-- LEFT COLUMN: HERO + CAPABILITIES -->
+      <section class="pane pane-left" aria-label="Profil dan layanan">
+        <div class="hero">
+          <div class="role-tag">alwizen · Full-Stack &amp; Mobile Developer</div>
+
+          <h1>
+            Bangun produk digital yang
+            <span class="hl-mark">
+              andal
+              <svg viewBox="0 0 180 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 10.5C45 3.5 128 2.5 177 8.5" stroke="#E5B27A" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </span>
+            &amp; <span class="hl-pine">cepat</span> dipakai.
+          </h1>
+
+          <p class="hero-copy">
+            Saya <strong>alwizen</strong>, membangun aplikasi web, aplikasi Android,
+            serta <strong>sistem operasional</strong> yang rapi dan siap pakai. Dari ide,
+            arsitektur, sampai kode produksi: satu alur, tanpa drama.
+          </p>
+
+          <div class="cta-group">
+            <a
+              href="https://wa.me/628981966660?text=Halo%20alwizen%2C%20saya%20ingin%20diskusi%20proyek%20digital."
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              Diskusi via WhatsApp
+            </a>
+
+            <a href="mailto:alwizen@outlook.com?subject=Diskusi%20Proyek%20-%20solu8i.tech" class="btn btn-secondary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="M4 7l8 6 8-6" />
+              </svg>
+              Kirim Email
+            </a>
+          </div>
+        </div>
+
+        <div class="capabilities" aria-label="Layanan dan teknologi">
+          <div class="section-kicker">
+            <strong>Solusi &amp; Layanan</strong>
+            <span>End-to-end dari konsep hingga rilis</span>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-item">
+              <h2>Web Application</h2>
+              <p>Company profile, dashboard internal &amp; sistem bisnis siap pakai.</p>
+            </article>
+            <article class="service-item">
+              <h2>Mobile App (Android)</h2>
+              <p>Aplikasi Kotlin ringan untuk operasional lapangan &amp; bisnis harian.</p>
+            </article>
+            <article class="service-item">
+              <h2>Backend &amp; API</h2>
+              <p>Integrasi database, autentikasi, otomasi alur &amp; REST API.</p>
+            </article>
+          </div>
+
+          <div class="stack-row" aria-label="Teknologi utama">
+            <span class="stack-label">Stack:</span>
+            <span class="stack-chip">Laravel</span>
+            <span class="stack-chip">Kotlin</span>
+            <span class="stack-chip">React</span>
+            <span class="stack-chip">Next.js</span>
+            <span class="stack-chip">JavaScript</span>
+            <span class="stack-chip">Tailwind</span>
+            <span class="stack-chip">HTML &amp; CSS</span>
+            <span class="stack-chip">REST API</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: PORTFOLIO + DIRECT CONTACT -->
+      <section class="pane pane-right" aria-label="Portofolio dan kontak langsung">
+        <div class="portfolio">
+          <div class="section-kicker">
+            <strong>Portofolio · 8+ Produk</strong>
+            <span>Pilih produk untuk tanya serupa</span>
+          </div>
+
+          <ul class="work-list" id="workList">
+            <li class="work-entry">
+              <button
+                type="button"
+                class="work-row"
+                aria-pressed="true"
+                data-title="semangatmuda.org"
+                data-note="Platform komunitas pemuda: pendidikan, kesehatan, lingkungan, wisata &amp; ekonomi kreatif."
+              >
+                <span class="work-num">01</span>
+                <span class="work-body">
+                  <span class="work-title-line">
+                    <span class="work-name">semangatmuda.org</span>
+                    <span class="work-cat">Komunitas</span>
+                  </span>
+                  <span class="work-desc">Platform komunitas pemuda: pendidikan, kesehatan, lingkungan, wisata &amp; ekonomi kreatif.</span>
+                </span>
+                <span class="work-arrow" aria-hidden="true">→</span>
+              </button>
+            </li>
+
+            <li class="work-entry">
+              <button
+                type="button"
+                class="work-row"
+                aria-pressed="false"
+                data-title="Cek Disit"
+                data-note="Cek kondisi kompartemen mobil tangki, cepat, akurat, tanpa kertas."
+              >
+                <span class="work-num">02</span>
+                <span class="work-body">
+                  <span class="work-title-line">
+                    <span class="work-name">Cek Disit</span>
+                    <span class="work-cat">Logistik</span>
+                  </span>
+                  <span class="work-desc">Cek kondisi kompartemen mobil tangki: cepat, akurat, tanpa kertas.</span>
+                </span>
+                <span class="work-arrow" aria-hidden="true">→</span>
+              </button>
+            </li>
+
+            <li class="work-entry">
+              <button
+                type="button"
+                class="work-row"
+                aria-pressed="false"
+                data-title="0-KIM"
+                data-note="Digitalisasi kartu izin masuk: antrean lebih rapi, pencatatan lebih aman."
+              >
+                <span class="work-num">03</span>
+                <span class="work-body">
+                  <span class="work-title-line">
+                    <span class="work-name">0-KIM</span>
+                    <span class="work-cat">Operasional</span>
+                  </span>
+                  <span class="work-desc">Digitalisasi kartu izin masuk: antrean lebih rapi, pencatatan lebih aman.</span>
+                </span>
+                <span class="work-arrow" aria-hidden="true">→</span>
+              </button>
+            </li>
+
+            <li class="work-entry">
+              <button
+                type="button"
+                class="work-row"
+                aria-pressed="false"
+                data-title="Absensi Siswa &amp; Guru"
+                data-note="Kelola kehadiran harian, rekap otomatis, dan laporan siap cetak."
+              >
+                <span class="work-num">04</span>
+                <span class="work-body">
+                  <span class="work-title-line">
+                    <span class="work-name">Absensi Siswa &amp; Guru</span>
+                    <span class="work-cat">Edukasi</span>
+                  </span>
+                  <span class="work-desc">Kelola kehadiran harian, rekap otomatis, dan laporan siap cetak.</span>
+                </span>
+                <span class="work-arrow" aria-hidden="true">→</span>
+              </button>
+            </li>
+
+            <li class="work-entry">
+              <button
+                type="button"
+                class="work-row"
+                aria-pressed="false"
+                data-title="App Tracking"
+                data-note="Pantau keuangan &amp; pengeluaran dalam satu dashboard yang simpel."
+              >
+                <span class="work-num">05</span>
+                <span class="work-body">
+                  <span class="work-title-line">
+                    <span class="work-name">App Tracking</span>
+                    <span class="work-cat">Keuangan</span>
+                  </span>
+                  <span class="work-desc">Pantau keuangan &amp; pengeluaran dalam satu dashboard yang simpel.</span>
+                </span>
+                <span class="work-arrow" aria-hidden="true">→</span>
+              </button>
+            </li>
+
+            <li class="work-entry">
+              <button
+                type="button"
+                class="work-row"
+                aria-pressed="false"
+                data-title="Tatanota"
+                data-note="Buat nota rapi dalam hitungan detik, langsung kirim ke pelanggan."
+              >
+                <span class="work-num">06</span>
+                <span class="work-body">
+                  <span class="work-title-line">
+                    <span class="work-name">Tatanota</span>
+                    <span class="work-cat">UMKM</span>
+                  </span>
+                  <span class="work-desc">Buat nota rapi dalam hitungan detik, langsung kirim ke pelanggan.</span>
+                </span>
+                <span class="work-arrow" aria-hidden="true">→</span>
+              </button>
+            </li>
+
+            <li class="work-entry">
+              <button
+                type="button"
+                class="work-row"
+                aria-pressed="false"
+                data-title="Jaga Paket"
+                data-note="Rekam video unboxing khusus seller online sebagai bukti kuat saat paket bermasalah."
+              >
+                <span class="work-num">07</span>
+                <span class="work-body">
+                  <span class="work-title-line">
+                    <span class="work-name">Jaga Paket</span>
+                    <span class="work-cat">E-Commerce</span>
+                  </span>
+                  <span class="work-desc">Rekam video unboxing khusus seller online: bukti kuat saat paket bermasalah.</span>
+                </span>
+                <span class="work-arrow" aria-hidden="true">→</span>
+              </button>
+            </li>
+
+            <li class="work-entry">
+              <button
+                type="button"
+                class="work-row"
+                aria-pressed="false"
+                data-title="RUMAT"
+                data-note="Aplikasi untuk kebutuhan maintenance operasional: catat jadwal, status, dan perawatan rutin."
+              >
+                <span class="work-num">08</span>
+                <span class="work-body">
+                  <span class="work-title-line">
+                    <span class="work-name">RUMAT</span>
+                    <span class="work-cat">Maintenance</span>
+                  </span>
+                  <span class="work-desc">Aplikasi untuk kebutuhan maintenance operasional: jadwal, status, dan perawatan rutin.</span>
+                </span>
+                <span class="work-arrow" aria-hidden="true">→</span>
+              </button>
+            </li>
+
+            <li class="work-more">…dan masih banyak lagi proyek web, Android, serta sistem custom lainnya.</li>
+          </ul>
+
+          <!-- CONTEXTUAL SPOTLIGHT BAR -->
+          <div class="work-spotlight" aria-live="polite">
+            <span class="spotlight-text">
+              Terpilih: <strong id="spotlightTitle">semangatmuda.org</strong>
+            </span>
+            <span class="spotlight-actions">
+              <a
+                id="spotlightWa"
+                href="https://wa.me/628981966660?text=Halo%20alwizen%2C%20saya%20tertarik%20membuat%20produk%20serupa%20semangatmuda.org."
+                class="spotlight-link primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Tanya via WA
+              </a>
+            </span>
+          </div>
+        </div>
+
+        <!-- DIRECT CONTACT PANEL -->
+        <div class="contact-bar" id="contact">
+          <div class="contact-top">
+            <h2>Punya ide proyek?</h2>
+            <span>Ceritakan singkat, saya balas dalam 1×24 jam.</span>
+          </div>
+
+          <div class="contact-channels">
+            <a
+              href="https://wa.me/628981966660?text=Halo%20alwizen%2C%20saya%20menghubungi%20dari%20solu8i.tech."
+              class="channel channel-wa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="channel-info">
+                <span class="channel-label">WhatsApp</span>
+                <span class="channel-value">0898-1966-660</span>
+              </span>
+              <span class="channel-ico" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </span>
+            </a>
+
+            <a
+              href="mailto:alwizen@outlook.com?subject=Diskusi%20Proyek%20-%20solu8i.tech"
+              class="channel channel-mail"
+            >
+              <span class="channel-info">
+                <span class="channel-label">Email</span>
+                <span class="channel-value">alwizen@outlook.com</span>
+              </span>
+              <span class="channel-ico" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                  <path d="M4 7l8 6 8-6" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="foot">
+      <span>© 2026 <a href="https://solu8i.tech">solu8i.tech</a> · alwizen</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var rows = document.querySelectorAll('.work-row');
+      var spotlightTitle = document.getElementById('spotlightTitle');
+      var spotlightWa = document.getElementById('spotlightWa');
+
+      rows.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          rows.forEach(function (other) {
+            other.setAttribute('aria-pressed', 'false');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+
+          var title = btn.dataset.title || '';
+          spotlightTitle.textContent = title;
+
+          var msg = 'Halo alwizen, saya tertarik membuat produk serupa ' + title + ' (dari solu8i.tech).';
+          spotlightWa.href = 'https://wa.me/628981966660?text=' + encodeURIComponent(msg);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
